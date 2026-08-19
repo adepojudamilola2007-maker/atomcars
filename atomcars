@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Velocity Motors | Premium Cars</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 25px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #e50914;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #e50914;
+    }
+
+    .nav-btn {
+      background: #e50914;
+      padding: 11px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: #b90710;
+      transform: translateY(-2px);
+    }
+
+    .menu {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.45)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: auto;
+      padding: 120px 25px 60px;
+    }
+
+    .hero-content small {
+      color: #e50914;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      max-width: 700px;
+      font-size: clamp(45px, 7vw, 85px);
+      line-height: 1;
+      margin: 20px 0;
+    }
+
+    .hero h1 span {
+      color: #e50914;
+    }
+
+    .hero p {
+      max-width: 550px;
+      color: #ccc;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-red {
+      background: #e50914;
+    }
+
+    .btn-red:hover {
+      background: #b90710;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid #fff;
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* ================= SECTION ================= */
+
+    section {
+      padding: 100px 25px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading small {
+      color: #e50914;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .section-heading h2 {
+      font-size: 42px;
+      margin-top: 10px;
+    }
+
+    .section-heading p {
+      color: #999;
+      max-width: 600px;
+      margin: 10px auto;
+    }
+
+    /* ================= CARS ================= */
+
+    .cars {
+      background: #0d0d0d;
+    }
+
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .car-card {
+      background: #151515;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: 0.4s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-8px);
+      border-color: #e50914;
+    }
+
+    .car-image {
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .car-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .car-card:hover .car-image img {
+      transform: scale(1.08);
+    }
+
+    .car-info {
+      padding: 22px;
+    }
+
+    .car-info h3 {
+      font-size: 23px;
+      margin-bottom: 5px;
+    }
+
+    .car-info p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    .car-details {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    .price {
+      color: #e50914;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .car-btn {
+      display: block;
+      text-align: center;
+      border: 1px solid #333;
+      padding: 11px;
+      margin-top: 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .car-btn:hover {
+      background: #e50914;
+      border-color: #e50914;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image img {
+      height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .about-text small {
+      color: #e50914;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .about-text h2 {
+      font-size: 45px;
+      line-height: 1.1;
+      margin: 15px 0;
+    }
+
+    .about-text p {
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: #111;
+      padding: 20px;
+      border-radius: 7px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: #e50914;
+      font-size: 28px;
+    }
+
+    .stat p {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* ================= SERVICES ================= */
+
+    .services {
+      background: #0d0d0d;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .service {
+      background: #151515;
+      padding: 35px 25px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      transition: 0.3s;
+    }
+
+    .service:hover {
+      border-color: #e50914;
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      width: 55px;
+      height: 55px;
+      background: #e50914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .service h3 {
+      margin-bottom: 10px;
+    }
+
+    .service p {
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* ================= TESTIMONIAL ================= */
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .testimonial {
+      background: #111;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+
+    .stars {
+      color: #e50914;
+      margin-bottom: 15px;
+    }
+
+    .testimonial p {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .customer {
+      font-weight: bold;
+    }
+
+    .customer span {
+      display: block;
+      color: #666;
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact {
+      background: #0d0d0d;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info h2 {
+      font-size: 45px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: #888;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      margin-bottom: 20px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-item span {
+      color: #888;
+    }
+
+    form {
+      background: #151515;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px;
+      background: #0b0b0b;
+      border: 1px solid #333;
+      border-radius: 5px;
+      color: white;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #e50914;
+    }
+
+    textarea {
+      height: 130px;
+      resize: none;
+    }
+
+    form button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      padding: 40px 25px;
+      background: #050505;
+      border-top: 1px solid #222;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer p {
+      color: #666;
+      font-size: 13px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+    }
+
+    .socials a {
+      color: #aaa;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: #e50914;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 900px) {
+
+      .car-grid,
+      .service-grid,
+      .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        order: 2;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 17px;
+        border-bottom: 1px solid #222;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .nav-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      section {
+        padding: 75px 18px;
+      }
+
+      .hero-content {
+        padding: 120px 18px 50px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .car-grid,
+      .service-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2 {
+        font-size: 34px;
+      }
+
+      .about-text h2,
+      .contact-info h2 {
+        font-size: 35px;
+      }
+
+      .about-image img {
+        height: 350px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header>
+    <nav>
+
+      <a href="#" class="logo">
+        VELOCITY<span>.</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#cars">Cars</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-btn">Get Started</a>
+
+      <div class="menu" id="menu">
+        ☰
+      </div>
+
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <small>Premium Automotive Experience</small>
+
+      <h1>
+        Drive Your
+        <span>Dream.</span>
+      </h1>
+
+      <p>
+        Discover premium vehicles designed for people who demand
+        performance, luxury and unforgettable driving experiences.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#cars" class="btn btn-red">
+          Explore Cars
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+          Contact Us
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= CARS ================= -->
+
+  <section class="cars" id="cars">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <small>Our Collection</small>
+        <h2>Featured Vehicles</h2>
+        <p>
+          Explore some of our most popular premium vehicles.
+        </p>
+      </div>
+
+      <div class="car-grid">
+
+        <!-- CAR 1 -->
+
+        <div class="car-card">
+
+          <div class="car-image">
+            <img
+              src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80"
+              alt="Luxury Mercedes">
+          </div>
+
+          <div class="car-info">
+
+            <h3>Mercedes AMG GT</h3>
+
+            <p>Luxury Performance Coupe</p>
+
+            <div class="car-details">
+              <span>2025</span>
+              <span>Automatic</span>
+              <span>V8</span>
+            </div>
+
+            <div class="price">
+              $145,000
+            </div>
+
+            <a href="#contact" class="car-btn">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- CAR 2 -->
+
+        <div class="car-card">
+
+          <div class="car-image">
+            <img
+              src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80"
+              alt="BMW">
+          </div>
+
+          <div class="car-info">
+
+            <h3>BMW M4 Competition</h3>
+
+            <p>High Performance Sports Car</p>
+
+            <div class="car-details">
+              <span>2025</span>
+              <span>Automatic</span>
+              <span>Inline-6</span>
+            </div>
+
+            <div class="price">
+              $98,500
+            </div>
+
+            <a href="#contact" class="car-btn">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- CAR 3 -->
+
+        <div class="car-card">
+
+          <div class="car-image">
+            <img
+              src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80"
+              alt="Porsche">
+          </div>
+
+          <div class="car-info">
+
+            <h3>Porsche 911</h3>
+
+            <p>Iconic Sports Car</p>
+
+            <div class="car-details">
+              <span>2025</span>
+              <span>Automatic</span>
+              <span>Flat-6</span>
+            </div>
+
+            <div class="price">
+              $132,000
+            </div>
+
+            <a href="#contact" class="car-btn">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= ABOUT ================= -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="about-grid">
+
+        <div class="about-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80"
+            alt="Premium car">
+
+        </div>
+
+        <div class="about-text">
+
+          <small>Who We Are</small>
+
+          <h2>
+            More Than Just A Car Dealership.
+          </h2>
+
+          <p>
+            At Velocity Motors, we believe buying a car should be
+            an experience, not a stressful process.
+          </p>
+
+          <p>
+            We provide carefully selected premium vehicles,
+            transparent pricing and exceptional customer service.
+          </p>
+
+          <a href="#contact" class="btn btn-red">
+            Learn More
+          </a>
+
+          <div class="stats">
+
+            <div class="stat">
+              <h3>10+</h3>
+              <p>Years Experience</p>
+            </div>
+
+            <div class="stat">
+              <h3>500+</h3>
+              <p>Cars Sold</p>
+            </div>
+
+            <div class="stat">
+              <h3>98%</h3>
+              <p>Happy Clients</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= SERVICES ================= -->
+
+  <section class="services" id="services">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>What We Offer</small>
+
+        <h2>Our Services</h2>
+
+        <p>
+          Everything you need to make your car ownership experience
+          simple and enjoyable.
+        </p>
+
+      </div>
+
+
+      <div class="service-grid">
+
+        <div class="service">
+
+          <div class="service-icon">
+            🚗
+          </div>
+
+          <h3>Car Sales</h3>
+
+          <p>
+            Find your perfect vehicle from our carefully selected
+            collection of premium cars.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-icon">
+            🔧
+          </div>
+
+          <h3>Car Maintenance</h3>
+
+          <p>
+            Professional maintenance services to keep your vehicle
+            performing at its best.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-icon">
+            💳
+          </div>
+
+          <h3>Easy Financing</h3>
+
+          <p>
+            Flexible financing solutions designed to make your
+            dream car more affordable.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= TESTIMONIALS ================= -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <small>Client Reviews</small>
+
+        <h2>What Our Customers Say</h2>
+
+      </div>
+
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "The whole experience was incredibly smooth.
+            I found my dream car and the team handled everything."
+          </p>
+
+          <div class="customer">
+            Daniel Williams
+            <span>Verified Customer</span>
+          </div>
+
+        </div>
+
+
+        <div class="testimonial">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "Great selection of cars and excellent customer service.
+            I would definitely recommend Velocity Motors."
+          </p>
+
+          <div class="customer">
+            Michael Carter
+            <span>Verified Customer</span>
+          </div>
+
+        </div>
+
+
+        <div class="testimonial">
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <p>
+            "Professional, transparent and very easy to deal with.
+            The car I bought exceeded my expectations."
+          </p>
+
+          <div class="customer">
+            Sophia Johnson
+            <span>Verified Customer</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= CONTACT ================= -->
+
+  <section class="contact" id="contact">
+
+    <div class="container">
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+
+          <h2>
+            Ready To Find Your Dream Car?
+          </h2>
+
+          <p>
+            Contact our team today and let us help you find
+            the perfect vehicle.
+          </p>
+
+
+          <div class="contact-item">
+            <strong>📍 Location</strong>
+            <span>24 Motor Avenue, Lagos, Nigeria</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>📞 Phone</strong>
+            <span>+234 800 123 4567</span>
+          </div>
+
+          <div class="contact-item">
+            <strong>✉ Email</strong>
+            <span>hello@velocitymotors.com</span>
+          </div>
+
+        </div>
+
+
+        <form id="contactForm">
+
+          <div class="form-group">
+            <input
+              type="text"
+              placeholder="Your Name"
+              required>
+          </div>
+
+          <div class="form-group">
+            <input
+              type="email"
+              placeholder="Your Email"
+              required>
+          </div>
+
+          <div class="form-group">
+
+            <select required>
+
+              <option value="">
+                Select Vehicle
+              </option>
+
+              <option>
+                Mercedes AMG GT
+              </option>
+
+              <option>
+                BMW M4 Competition
+              </option>
+
+              <option>
+                Porsche 911
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="form-group">
+
+            <textarea
+              placeholder="Your Message"
+              required></textarea>
+
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-red">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Velocity Motors. All Rights Reserved.
+      </p>
+
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    const menu = document.getElementById("menu");
+    const navLinks = document.getElementById("navLinks");
+
+    menu.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+
+    });
+
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      alert("Thank you! Your message has been sent.");
+
+      this.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>
